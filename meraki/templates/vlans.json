@@ -1,0 +1,57 @@
+[
+  {
+    "id": 10,
+    "name": "PCI-POS",
+    "subnet": "10.{{store_id}}.10.0/24",
+    "applianceIp": "10.{{store_id}}.10.1",
+    "dnsNameservers": "8.8.8.8\n8.8.4.4",
+    "fixedIpAssignments": {},
+    "reservedIpRanges": [
+      { "start": "10.{{store_id}}.10.1", "end": "10.{{store_id}}.10.10", "comment": "Network infrastructure" }
+    ],
+    "dhcpHandling": "Run a DHCP server",
+    "dhcpLeaseTime": "1 day",
+    "dhcpBootOptionsEnabled": false,
+    "_comment": "PCI CDE — POS terminals, payment peripherals only"
+  },
+  {
+    "id": 20,
+    "name": "Corporate",
+    "subnet": "10.{{store_id}}.20.0/24",
+    "applianceIp": "10.{{store_id}}.20.1",
+    "dnsNameservers": "10.0.0.10\n10.0.0.11",
+    "dhcpHandling": "Run a DHCP server",
+    "dhcpLeaseTime": "8 hours",
+    "_comment": "Staff devices — RADIUS 802.1X auth enforced on switch ports"
+  },
+  {
+    "id": 30,
+    "name": "IoT",
+    "subnet": "10.{{store_id}}.30.0/24",
+    "applianceIp": "10.{{store_id}}.30.1",
+    "dnsNameservers": "8.8.8.8\n8.8.4.4",
+    "dhcpHandling": "Run a DHCP server",
+    "dhcpLeaseTime": "1 day",
+    "_comment": "CCTV, thermal printers, barcode scanners — no inter-VLAN routing"
+  },
+  {
+    "id": 40,
+    "name": "Guest",
+    "subnet": "10.{{store_id}}.40.0/24",
+    "applianceIp": "10.{{store_id}}.40.1",
+    "dnsNameservers": "8.8.8.8\n8.8.4.4",
+    "dhcpHandling": "Run a DHCP server",
+    "dhcpLeaseTime": "30 minutes",
+    "_comment": "Guest Wi-Fi — captive portal, internet-only, rate-limited"
+  },
+  {
+    "id": 50,
+    "name": "Management",
+    "subnet": "10.{{store_id}}.50.0/24",
+    "applianceIp": "10.{{store_id}}.50.1",
+    "dnsNameservers": "10.0.0.10\n10.0.0.11",
+    "dhcpHandling": "Run a DHCP server",
+    "dhcpLeaseTime": "12 hours",
+    "_comment": "Network device management only — no user devices permitted"
+  }
+]

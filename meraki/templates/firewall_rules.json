@@ -1,0 +1,77 @@
+{
+  "rules": [
+    {
+      "comment": "PCI: Allow POS to payment processor (update IPs per acquirer)",
+      "policy": "allow",
+      "protocol": "tcp",
+      "srcPort": "any",
+      "srcCidr": "10.0.10.0/24",
+      "destCidr": "203.0.113.10/32",
+      "destPort": "443",
+      "syslogEnabled": true
+    },
+    {
+      "comment": "PCI: Allow POS to DC for EFT authorisation",
+      "policy": "allow",
+      "protocol": "tcp",
+      "srcCidr": "10.0.10.0/24",
+      "destCidr": "10.0.0.0/16",
+      "destPort": "8443",
+      "syslogEnabled": true
+    },
+    {
+      "comment": "PCI: Block all other POS outbound (internet isolation)",
+      "policy": "deny",
+      "protocol": "any",
+      "srcCidr": "10.0.10.0/24",
+      "destCidr": "0.0.0.0/0",
+      "destPort": "any",
+      "syslogEnabled": true
+    },
+    {
+      "comment": "Block Guest → Corporate",
+      "policy": "deny",
+      "protocol": "any",
+      "srcCidr": "10.0.40.0/24",
+      "destCidr": "10.0.20.0/24",
+      "destPort": "any",
+      "syslogEnabled": false
+    },
+    {
+      "comment": "Block Guest → PCI",
+      "policy": "deny",
+      "protocol": "any",
+      "srcCidr": "10.0.40.0/24",
+      "destCidr": "10.0.10.0/24",
+      "destPort": "any",
+      "syslogEnabled": true
+    },
+    {
+      "comment": "Block IoT → PCI",
+      "policy": "deny",
+      "protocol": "any",
+      "srcCidr": "10.0.30.0/24",
+      "destCidr": "10.0.10.0/24",
+      "destPort": "any",
+      "syslogEnabled": true
+    },
+    {
+      "comment": "Allow Corporate → Internet (web traffic)",
+      "policy": "allow",
+      "protocol": "tcp",
+      "srcCidr": "10.0.20.0/24",
+      "destCidr": "0.0.0.0/0",
+      "destPort": "80,443",
+      "syslogEnabled": false
+    },
+    {
+      "comment": "Default deny — log all other inter-VLAN traffic",
+      "policy": "deny",
+      "protocol": "any",
+      "srcCidr": "10.0.0.0/8",
+      "destCidr": "10.0.0.0/8",
+      "destPort": "any",
+      "syslogEnabled": true
+    }
+  ]
+}
